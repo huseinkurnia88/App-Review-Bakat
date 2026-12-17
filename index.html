@@ -75,6 +75,7 @@ const S=[
 {k:"kelas",req:1,q:"Kamu kelas berapa?",s:"X, XI, atau XII",ph:"Contoh: XII IPA 2",m:"Kelas berapa sekarang?",tag:"Data diri"},
 {k:"wa",req:1,q:"Nomor WA kamu?",s:"Untuk info lanjutan dari kampus, nggak bakal spam 🙏",ph:"08xxxxxxxxxx",type:"tel",m:"Nomor WA buat kirim info kampus ya!",tag:"Data diri"},
 {k:"email",q:"Email kamu?",s:"Opsional, boleh dilewati",ph:"nama@email.com",type:"email",m:"Yang ini boleh skip kok 😉",tag:"Data diri"},
+{k:"pemateri",req:1,q:"Tadi dipresentasikan oleh siapa?",s:"Tulis nama kakak pemateri yang tadi mengisi sosialisasi",ph:"Nama pemateri",m:"Kakak yang tadi presentasi siapa namanya?",tag:"Review"},
 {k:"kesan",t:"emo",q:"Gimana kesanmu setelah ikut sosialisasi ini?",s:"Pilih emoji yang paling mewakili",m:"Jujur aja ya, aku siap kok!",tag:"Review"},
 {k:"materi",t:"star",q:"Materi yang disampaikan",s:"Kasih bintang sesuai pengalamanmu",m:"Materinya gimana? Gampang dipahami?",tag:"Review"},
 {k:"cara",t:"star",q:"Cara penyampaian materi",s:"Kasih bintang sesuai pengalamanmu",m:"Cara kakak pemateri nyampein seru nggak?",tag:"Review"},
@@ -119,7 +120,7 @@ function back(){if(i>0){i--;render()}}
 async function submit(){
  $("#pg").style.width="100%";
  const b=document.querySelector(".nav .btn:last-child");b.textContent="Mengirim…";b.disabled=true;
- const p={timestamp:new Date().toISOString(),nama:D.nama,sekolah:D.sekolah,kelas:D.kelas,wa:D.wa,email:D.email||"",kesan:D.kesan,materi:D.materi,cara_penyampaian:D.cara,minat:D.minat,saran:D.saran||""};
+ const p={timestamp:new Date().toISOString(),nama:D.nama,sekolah:D.sekolah,kelas:D.kelas,wa:D.wa,email:D.email||"",pemateri:D.pemateri,kesan:D.kesan,materi:D.materi,cara_penyampaian:D.cara,minat:D.minat,saran:D.saran||""};
  try{if(SCRIPT_URL&&SCRIPT_URL.indexOf("http")===0)await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})}catch(e){}
  thanks()}
 function thanks(){
