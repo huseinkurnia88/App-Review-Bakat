@@ -52,6 +52,14 @@ textarea{min-height:110px;resize:vertical}
 .tq{text-align:center}.tq .big{font-size:64px;animation:float 2s infinite}
 .quiz{display:block;margin-top:16px;background:linear-gradient(120deg,var(--pink),var(--gold),var(--mint));background-size:200%;animation:sh 4s linear infinite;border-radius:22px;padding:16px;color:var(--navy);text-decoration:none;font-weight:800;text-align:center;box-shadow:0 6px 0 var(--navy)}
 @keyframes sh{to{background-position:200%}}.quiz b{font-family:'Baloo 2';font-size:22px;display:block}
+.qbox{margin-top:18px;padding:16px 14px 14px;border-radius:22px;background:#fff6d6;border:3px dashed var(--gold);text-align:center}
+.qbox h3{font-family:'Baloo 2';font-size:22px;margin:0;color:var(--navy)}.qbox p{margin:2px 0 12px;font-weight:700;color:#4a5578;font-size:14px}
+.qbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 14px;border-radius:20px;background:linear-gradient(180deg,#ff4b50,var(--red));color:#fff;font-family:'Baloo 2';font-weight:800;font-size:21px;text-decoration:none;box-shadow:0 7px 0 #a3161a,0 12px 20px #e8262b50;animation:pulse 1.6s infinite;transition:.12s}
+.qbtn:hover{transform:translateY(-2px)}.qbtn:active{transform:translateY(6px);box-shadow:0 1px 0 #a3161a;animation:none}
+.qbtn .hand{display:inline-block;font-size:26px;animation:tap 1s ease-in-out infinite}
+@keyframes pulse{0%{outline:0 solid #e8262b66;outline-offset:0}70%{outline:12px solid #e8262b00;outline-offset:4px}100%{outline:0 solid #e8262b00}}
+@keyframes tap{50%{transform:translateX(8px)}}
+.qbtn:focus-visible{outline:4px solid var(--navy);outline-offset:4px}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -62,7 +70,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 <div id="stage"></div>
 </div>
 <script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwP47iEC8MeCK0uihUimcPYdjOQBOkTRhhzx6Sm_pJgy1YViNBYn7ba3gSby3OzacSP/exec";
+const SCRIPT_URL="PASTE_URL_APPS_SCRIPT_/exec_DI_SINI";
 const QUIZ="https://huseinkurnia88.github.io/TesBakatMinat/";
 const D={};let i=0;
 const $=s=>document.querySelector(s),stage=$("#stage"),say=$("#say"),mas=$("#mas");
@@ -126,7 +134,7 @@ async function submit(){
 function thanks(){
  const n=esc(D.nama.split(" ")[0]);
  stage.innerHTML=`<div class="card tq"><div class="big">🎉</div><h1>Makasih banget, ${n}!</h1><p class="s">Review kamu udah masuk. Semoga sampai ketemu di Kampus Asia ya, ${esc(D.nama)}! 💙💛❤️</p>
- <a class="quiz" href="${QUIZ}" target="_blank" rel="noopener"><b>Yuk cari tahu bakat & minatmu! 🧠✨</b>Tes singkat biar tahu jurusan yang cocok buat kamu</a></div>`;
+ <div class="qbox"><h3>Satu langkah lagi! 🧠</h3><p>Cari tahu bakat &amp; minatmu biar tahu jurusan yang paling cocok.</p><a class="qbtn" href="${QUIZ}" target="_blank" rel="noopener">Mulai Tes Bakat Minat <span class="hand">👉</span></a></div></div>`;
  setSay(`Makasih ya ${n}! Lanjut tes bakat minat yuk!`);act("spin");confetti()}
 function confetti(){const c=$("#cv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
  const cl=["#e8262b","#ffc928","#2ea8ff","#ff6fb1","#2fd9a6"];
