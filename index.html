@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Review Sosialisasi Institut Asia</title>
 <meta name="claude:search" content="Form review sosialisasi kampus Institut Asia Malang untuk siswa SMA. Diisi bertahap satu pertanyaan per layar dengan maskot elang interaktif, rating bintang, dan emoji. Setelah kirim ada tombol ke tes bakat minat.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14307a;--gold:#ffc928;--red:#e8262b;--pink:#ff6fb1;--mint:#2fd9a6;--sky:#2ea8ff;--ink:#14213d;--card:#fff;--bg1:#fff3c4;--bg2:#d9ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -74,6 +74,15 @@ textarea{min-height:110px;resize:vertical}
 #sky i{position:absolute;top:-130px;width:3px;border-radius:3px;background:linear-gradient(transparent,#fff);animation:fall .45s linear infinite}
 @keyframes fall{to{transform:translateY(120vh)}}
 .puff{position:fixed;z-index:6;border-radius:50%;background:#fff;opacity:.9;pointer-events:none;animation:pf 1s ease-out forwards}@keyframes pf{to{transform:translateY(60px) scale(3);opacity:0}}
+body.kb .mw{min-height:0;margin-top:4px;gap:8px;align-items:center}
+body.kb #mas{height:62px;animation:none;filter:drop-shadow(0 4px 4px #0003)}
+body.kb .nm,body.kb .tag,body.kb p.s{display:none}
+body.kb .say{margin-bottom:0;font-size:13px;padding:8px 12px}
+body.kb .card{padding:14px;border-radius:22px;box-shadow:0 5px 0 var(--navy)}
+body.kb h2{font-size:21px;margin-bottom:10px}
+body.kb input{padding:11px 14px}body.kb textarea{min-height:80px}
+body.kb .err{min-height:0;margin-top:4px}body.kb .nav{margin-top:10px}
+body.kb .app{padding-bottom:12px}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -84,7 +93,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
 <div id="stage"></div>
 </div>
 <script>
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwP47iEC8MeCK0uihUimcPYdjOQBOkTRhhzx6Sm_pJgy1YViNBYn7ba3gSby3OzacSP/exec";
+const SCRIPT_URL="PASTE_URL_APPS_SCRIPT_/exec_DI_SINI";
 const QUIZ="https://huseinkurnia88.github.io/TesBakatMinat/";
 const D={};let i=0;
 const $=s=>document.querySelector(s),stage=$("#stage"),say=$("#say"),mas=$("#mas");
@@ -116,7 +125,7 @@ function render(){
  else{
   h+=`<span class="tag">${s.tag}</span><h2>${s.q}${s.req?' <span style="color:var(--red)">*</span>':''}</h2><p class="s">${s.s}</p>`;
   const v=D[s.k]||"";
-  if(!s.t||s.t==="ta"){h+=s.t==="ta"?`<textarea id="f" placeholder="${s.ph}">${esc(v)}</textarea>`:`<input id="f" type="${s.type||'text'}" ${s.type==='tel'?'inputmode="numeric"':''} placeholder="${s.ph}" value="${esc(v)}" autocomplete="off">`}
+  if(!s.t||s.t==="ta"){h+=s.t==="ta"?`<textarea id="f" placeholder="${s.ph}">${esc(v)}</textarea>`:`<input id="f" enterkeyhint="next" type="${s.type||'text'}" ${s.type==='tel'?'inputmode="numeric"':''} placeholder="${s.ph}" value="${esc(v)}" autocomplete="off">`}
   if(s.t==="emo"){h+='<div class="emo">'+emo.map((e,n)=>`<button data-n="${n+1}" class="${v==n+1?'on':''}">${e[0]}<small>${e[1]}</small></button>`).join("")+'</div>'}
   if(s.t==="star"){h+='<div class="stars">'+[1,2,3,4,5].map(n=>`<button data-n="${n}" class="${v>=n?'on':''}">⭐</button>`).join("")+`</div><div class="lbl" id="lb">${v?word[v-1]:""}</div>`}
   if(s.t==="opt"){h+=s.o.map(o=>`<button class="opt ${v===o?'on':''}" data-v="${o}">${o}</button>`).join("")}
@@ -162,7 +171,7 @@ async function submit(){
 function thanks(){
  const n=esc(D.nama.split(" ")[0]);
  stage.innerHTML=`<div class="card tq"><div class="big">🎉</div><h1>Makasih banget, ${n}!</h1><p class="s">Review kamu udah masuk. Semoga sampai ketemu di Kampus Asia ya, ${esc(D.nama)}! 💙💛❤️</p>
- <div class="qbox"><h3>Tes Bakat & Minat! 🧠</h3><p>Kamu bisa cari tahu bakat-minatmu biar tahu jurusan yang paling cocok &amp; dapatkan voucher spesial.</p><a class="qbtn" href="${QUIZ}" target="_blank" rel="noopener">Mulai Tes Bakat Minat <span class="hand">👉</span></a></div></div>`;
+ <div class="qbox"><h3>Satu langkah lagi! 🧠</h3><p>Cari tahu bakat &amp; minatmu biar tahu jurusan yang paling cocok.</p><a class="qbtn" href="${QUIZ}" target="_blank" rel="noopener">Mulai Tes Bakat Minat <span class="hand">👉</span></a></div></div>`;
  setSay(`Makasih ya ${n}! Anes tunggu kamu di Kampus Asia 🦅`);act("spin");confetti()}
 function confetti(){const c=$("#cv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
  const cl=["#e8262b","#ffc928","#2ea8ff","#ff6fb1","#2fd9a6"];
@@ -170,5 +179,10 @@ function confetti(){const c=$("#cv"),x=c.getContext("2d");c.width=innerWidth;c.h
  let f=0;(function d(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin(p.a+=.1);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<260)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})()}
 mas.onclick=()=>{const l=["Aww, geli! 😆","Hehe, kenalan yuk!","Hup! 🦅","Semangat isi reviewnya!"];setSay(l[Math.random()*4|0]);act(Math.random()>.5?"spin":"jump")};
 addEventListener("pointermove",e=>{mas.style.rotate=((e.clientX/innerWidth)-.5)*10+"deg"});
+const isIn=e=>e&&(e.tagName==="INPUT"||e.tagName==="TEXTAREA");
+const toNav=()=>{const n=document.querySelector(".nav");if(n)n.scrollIntoView({block:"end",behavior:"smooth"})};
+addEventListener("focusin",e=>{if(isIn(e.target)){document.body.classList.add("kb");setTimeout(toNav,250);setTimeout(toNav,600)}});
+addEventListener("focusout",()=>setTimeout(()=>{if(!isIn(document.activeElement))document.body.classList.remove("kb")},150));
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(document.body.classList.contains("kb"))toNav()});
 render();
 </script></body></html>
