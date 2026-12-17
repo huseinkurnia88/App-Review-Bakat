@@ -162,7 +162,7 @@ async function submit(){
 function thanks(){
  const n=esc(D.nama.split(" ")[0]);
  stage.innerHTML=`<div class="card tq"><div class="big">🎉</div><h1>Makasih banget, ${n}!</h1><p class="s">Review kamu udah masuk. Semoga sampai ketemu di Kampus Asia ya, ${esc(D.nama)}! 💙💛❤️</p>
- <div class="qbox"><h3>Satu langkah lagi! 🧠</h3><p>Cari tahu bakat &amp; minatmu biar tahu jurusan yang paling cocok.</p><a class="qbtn" href="${QUIZ}" target="_blank" rel="noopener">Mulai Tes Bakat Minat <span class="hand">👉</span></a></div></div>`;
+ <div class="qbox"><h3>Tes Bakat & Minat! 🧠</h3><p>Kamu bisa cari tahu bakat &amp; minatmu biar tahu jurusan yang paling cocok.</p><a class="qbtn" href="${QUIZ}" target="_blank" rel="noopener">Mulai Tes Bakat Minat <span class="hand">👉</span></a></div></div>`;
  setSay(`Makasih ya ${n}! Anes tunggu kamu di Kampus Asia 🦅`);act("spin");confetti()}
 function confetti(){const c=$("#cv"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
  const cl=["#e8262b","#ffc928","#2ea8ff","#ff6fb1","#2fd9a6"];
